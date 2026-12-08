@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Applications · CareerTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR JOB SEARCH</p><h1>Applications</h1><p class="muted">Search, filter, and update your opportunities.</p></div><a class="button" href="{% url 'application_create' %}">+ Add application</a></div>
+<form class="filter-form panel" method="get" data-auto-filter>
+  <label>Search<input type="search" name="q" value="{{ filters.q }}" placeholder="Company, title, or location"></label>
+  <label>Status<select name="status"><option value="">All statuses</option>{% for value,label in statuses %}<option value="{{ value }}" {% if filters.status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>Job type<select name="job_type"><option value="">All job types</option>{% for value,label in job_types %}<option value="{{ value }}" {% if filters.job_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+  <label>Sort<select name="sort"><option value="-applied_date" {% if filters.sort == "-applied_date" %}selected{% endif %}>Newest first</option><option value="applied_date" {% if filters.sort == "applied_date" %}selected{% endif %}>Oldest first</option><option value="company_name" {% if filters.sort == "company_name" %}selected{% endif %}>Company A–Z</option><option value="-company_name" {% if filters.sort == "-company_name" %}selected{% endif %}>Company Z–A</option></select></label>
+  <button class="button" type="submit">Apply filters</button><a class="button button-light" href="{% url 'application_list' %}">Clear</a>
+</form>
+<section class="panel">
+  {% if page_obj.object_list %}<div class="table-wrap"><table><thead><tr><th>Company / role</th><th>Location</th><th>Applied</th><th>Type</th><th>Status</th><th></th></tr></thead><tbody>
+  {% for application in page_obj %}<tr><td><a class="strong-link" href="{{ application.get_absolute_url }}">{{ application.company_name }}</a><small>{{ application.job_title }}</small></td><td>{{ application.location|default:"—" }}</td><td>{{ application.applied_date|date:"M j, Y" }}</td><td>{{ application.get_job_type_display }}</td><td><span class="status status-{{ application.status }}">{{ application.get_status_display }}</span></td><td><a href="{% url 'application_update' application.pk %}">Edit</a></td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="pagination">{% if page_obj.has_previous %}<a href="?q={{ filters.q|urlencode }}&status={{ filters.status }}&job_type={{ filters.job_type }}&sort={{ filters.sort }}&page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?q={{ filters.q|urlencode }}&status={{ filters.status }}&job_type={{ filters.job_type }}&sort={{ filters.sort }}&page={{ page_obj.next_page_number }}">Next →</a>{% endif %}</div>
+  {% else %}<p class="empty">No applications match these filters.</p>{% endif %}
+</section>
+<p class="text-right"><a href="{% url 'export_applications_csv' %}">Download all applications as CSV</a></p>
+{% endblock %}

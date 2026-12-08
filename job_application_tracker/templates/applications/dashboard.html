@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · CareerTrack{% endblock %}
+{% block content %}
+<div class="page-heading"><div><p class="eyebrow">YOUR JOB SEARCH</p><h1>Dashboard</h1><p class="muted">A clear view of your applications and next steps.</p></div><a class="button" href="{% url 'application_create' %}">+ Add application</a></div>
+<section class="stats-grid">
+  <article class="stat-card"><span>Total applications</span><strong>{{ total }}</strong></article>
+  {% for stat in status_stats %}<article class="stat-card"><span>{{ stat.label }}</span><strong>{{ stat.count }}</strong></article>{% endfor %}
+</section>
+<div class="two-column">
+  <section class="panel"><div class="section-heading"><h2>Recent applications</h2><a href="{% url 'application_list' %}">View all</a></div>
+    {% if recent_applications %}<div class="table-wrap"><table><thead><tr><th>Company / role</th><th>Applied</th><th>Status</th></tr></thead><tbody>
+      {% for application in recent_applications %}<tr><td><a class="strong-link" href="{{ application.get_absolute_url }}">{{ application.company_name }}</a><small>{{ application.job_title }}</small></td><td>{{ application.applied_date|date:"M j, Y" }}</td><td><span class="status status-{{ application.status }}">{{ application.get_status_display }}</span></td></tr>{% endfor %}
+    </tbody></table></div>{% else %}<p class="empty">No applications yet. Add your first one to get started.</p>{% endif %}
+  </section>
+  <section class="panel"><div class="section-heading"><h2>Upcoming interviews</h2><a href="{% url 'notification_list' %}">Reminders</a></div>
+    {% if upcoming_interviews %}{% for interview in upcoming_interviews %}<div class="list-item"><div><strong>{{ interview.application.company_name }}</strong><small>{{ interview.round_name }} · {{ interview.application.job_title }}</small></div><span>{{ interview.scheduled_date|date:"M j" }} · {{ interview.scheduled_time|time:"g:i A" }}</span></div>{% endfor %}{% else %}<p class="empty">No upcoming interviews scheduled.</p>{% endif %}
+  </section>
+</div>
+<section class="panel"><div class="section-heading"><h2>Applications by month</h2><a href="{% url 'export_applications_csv' %}">Export CSV</a></div>
+  {% if monthly_stats %}<div class="monthly-grid">{% for month in monthly_stats %}<div class="month-item"><span>{{ month.month|date:"M Y" }}</span><strong>{{ month.total }}</strong></div>{% endfor %}</div>{% else %}<p class="empty">Monthly activity will appear after you add applications.</p>{% endif %}
+</section>
+{% endblock %}

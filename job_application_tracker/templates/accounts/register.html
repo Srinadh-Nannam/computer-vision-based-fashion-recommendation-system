@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Create account · CareerTrack{% endblock %}
+{% block content %}<section class="panel narrow"><p class="eyebrow">GET ORGANIZED</p><h1>Create your account</h1><form method="post">{% csrf_token %}{% for field in form %}<div class="field-block"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small class="help">{{ field.help_text|safe }}</small>{% endif %}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}<button class="button full-width" type="submit">Create account</button></form><p class="muted">Already registered? <a href="{% url 'login' %}">Log in</a>.</p></section>{% endblock %}
