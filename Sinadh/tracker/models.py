@@ -9,7 +9,10 @@ class Application(models.Model):
         INTERVIEW = "interview", "Interview"
         SELECTED = "selected", "Selected"
         REJECTED = "rejected", "Rejected"
+
+        REJECTED = "rejected1", "Rejected1"
         ON_HOLD = "on_hold", "On hold"
+        ON_HOLD = "on_hold1", "On hold1"
 
     class JobType(models.TextChoices):
         FULL_TIME = "full_time", "Full time"
