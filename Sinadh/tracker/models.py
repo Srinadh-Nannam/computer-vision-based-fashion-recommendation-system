@@ -11,6 +11,14 @@ class Application(models.Model):
         REJECTED = "rejected", "Rejected"
         ON_HOLD = "on_hold", "On hold"
 
+
+
+
+
+
+
+        FULL_TIME = "full_time3", "Full time3"
+
     class JobType(models.TextChoices):
         FULL_TIME = "full_time", "Full time"
         PART_TIME = "part_time", "Part time"
