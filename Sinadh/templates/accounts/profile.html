@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block title %}My profile — Pathway{% endblock %}
+{% block content %}
+<div class="page-heading"><span class="eyebrow">THE PERSON BEHIND THE PLAN</span><h1>My profile</h1><p>A few details to make your workspace feel like yours.</p></div>
+<section class="panel profile-card"><div class="profile-cover"></div><div class="profile-card-body"><div class="profile-large-avatar">{{ user.first_name|default:user.username|first|upper }}</div><div class="profile-intro"><h2>{{ user.get_full_name|default:user.username }}</h2><p>{{ user.email }}</p></div><a class="btn btn-outline-secondary profile-password-link" href="{% url 'password_change' %}"><i class="bi bi-shield-lock me-1"></i> Change password</a></div>
+<form method="post" class="profile-edit-form">{% csrf_token %}{% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}<div class="form-grid">{% for field in form %}<div class="form-field"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>{% endfor %}</div><div class="form-actions"><button class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i> Save profile</button></div></form></section>
+<section class="panel profile-meta"><div><span class="meta-icon"><i class="bi bi-calendar3"></i></span><div><small>Member since</small><strong>{{ user.date_joined|date:"F Y" }}</strong></div></div><div><span class="meta-icon"><i class="bi bi-briefcase"></i></span><div><small>Applications tracked</small><strong>{{ user.applications.count }}</strong></div></div></section>
+{% endblock %}

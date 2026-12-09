@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Log in — Pathway{% endblock %}
+{% block content %}
+<section class="auth-page"><div class="auth-decoration auth-decoration-one"></div><div class="auth-decoration auth-decoration-two"></div><div class="auth-card">
+  <a class="brand auth-brand" href="{% url 'landing' %}"><span class="brand-mark"><i class="bi bi-signpost-split-fill"></i></span><span>pathway<span class="brand-period">.</span></span></a>
+  <div class="auth-heading"><span class="eyebrow">WELCOME BACK</span><h1>Good to see you.</h1><p>Pick up right where you left off.</p></div>
+  {% if form.errors %}<div class="alert alert-danger">Your username or password didn't match. Please try again.</div>{% endif %}
+  <form method="post" novalidate>{% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    <div class="mb-3"><label class="form-label" for="{{ form.username.id_for_label }}">Username or email</label>{{ form.username }}{% for error in form.username.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>
+    <div class="mb-2"><div class="d-flex justify-content-between"><label class="form-label" for="{{ form.password.id_for_label }}">Password</label><a class="form-help-link" href="{% url 'password_reset' %}">Forgot password?</a></div>{{ form.password }}{% for error in form.password.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>
+    <div class="form-check my-3">{{ form.remember }}<label class="form-check-label" for="{{ form.remember.id_for_label }}">Keep me logged in</label></div>
+    <button class="btn btn-primary w-100 btn-lg" type="submit">Log in <i class="bi bi-arrow-right ms-1"></i></button>
+  </form>
+  <p class="auth-switch">New to Pathway? <a href="{% url 'register' %}">Create an account</a></p>
+</div><div class="auth-aside"><div class="auth-quote-mark">“</div><blockquote>A little more clarity can change the whole search.</blockquote><p>Make every next step feel a little easier.</p><div class="auth-aside-orb"></div></div></section>
+{% endblock %}

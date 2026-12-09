@@ -1,0 +1,21 @@
+<div class="sidebar-inner">
+  <a class="brand" href="{% url 'landing' %}"><span class="brand-mark"><i class="bi bi-signpost-split-fill"></i></span><span>pathway<span class="brand-period">.</span></span></a>
+  <div class="sidebar-label">WORKSPACE</div>
+  <nav class="side-nav" aria-label="Main navigation">
+    <a class="side-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><i class="bi bi-grid-1x2"></i><span>Overview</span></a>
+    <a class="side-link {% if request.resolver_match.url_name == 'application_list' or request.resolver_match.url_name == 'application_detail' or request.resolver_match.url_name == 'application_update' %}active{% endif %}" href="{% url 'application_list' %}"><i class="bi bi-briefcase"></i><span>Applications</span></a>
+    <a class="side-link {% if request.resolver_match.url_name == 'application_create' %}active{% endif %}" href="{% url 'application_create' %}"><i class="bi bi-plus-square"></i><span>Add application</span></a>
+    <a class="side-link {% if request.resolver_match.url_name == 'interview_list' or request.resolver_match.url_name == 'interview_create' %}active{% endif %}" href="{% url 'interview_list' %}"><i class="bi bi-calendar2-check"></i><span>Interviews</span></a>
+    <a class="side-link {% if request.resolver_match.url_name == 'reports' %}active{% endif %}" href="{% url 'reports' %}"><i class="bi bi-bar-chart"></i><span>Reports</span></a>
+  </nav>
+  <div class="sidebar-label sidebar-label-lower">PREFERENCES</div>
+  <nav class="side-nav" aria-label="Account navigation">
+    <a class="side-link {% if request.resolver_match.url_name == 'profile' %}active{% endif %}" href="{% url 'profile' %}"><i class="bi bi-person"></i><span>My profile</span></a>
+    <a class="side-link {% if request.resolver_match.url_name == 'notification_list' %}active{% endif %}" href="{% url 'notification_list' %}"><i class="bi bi-bell"></i><span>Notifications</span></a>
+    <a class="side-link" href="{% url 'password_change' %}"><i class="bi bi-gear"></i><span>Settings</span></a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-tip"><div class="tip-icon"><i class="bi bi-stars"></i></div><strong>Keep the momentum</strong><p>Small steps add up. Log your next application today.</p><a href="{% url 'application_create' %}">Add an application <i class="bi bi-arrow-up-right"></i></a></div>
+    <div class="sidebar-user"><span class="avatar">{{ user.first_name|default:user.username|first|upper }}</span><div class="sidebar-user-copy"><strong>{{ user.first_name|default:user.username }}</strong><small>{{ user.email }}</small></div><form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="icon-button sidebar-logout" type="submit" title="Log out" aria-label="Log out"><i class="bi bi-box-arrow-right"></i></button></form></div>
+  </div>
+</div>

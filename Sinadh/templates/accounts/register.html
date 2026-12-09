@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Create your account — Pathway{% endblock %}
+{% block content %}
+<section class="auth-page"><div class="auth-decoration auth-decoration-one"></div><div class="auth-card auth-card-register">
+  <a class="brand auth-brand" href="{% url 'landing' %}"><span class="brand-mark"><i class="bi bi-signpost-split-fill"></i></span><span>pathway<span class="brand-period">.</span></span></a>
+  <div class="auth-heading"><span class="eyebrow">A FRESH START</span><h1>Make the search yours.</h1><p>Create your free workspace. Your next step is a good one.</p></div>
+  <form method="post" novalidate>{% csrf_token %}
+    {% for field in form %}
+      <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text|safe }}</div>{% endif %}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>
+    {% endfor %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <button class="btn btn-primary w-100 btn-lg mt-1" type="submit">Create my account <i class="bi bi-arrow-right ms-1"></i></button>
+  </form>
+  <p class="auth-switch">Already have an account? <a href="{% url 'login' %}">Log in</a></p>
+</div></section>
+{% endblock %}

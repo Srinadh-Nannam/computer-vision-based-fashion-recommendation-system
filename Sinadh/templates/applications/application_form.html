@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{% if is_edit %}Edit application{% else %}Add application{% endif %} — Pathway{% endblock %}
+{% block content %}
+<div class="page-heading"><a class="back-link" href="{% if is_edit %}{{ application.get_absolute_url }}{% else %}{% url 'application_list' %}{% endif %}"><i class="bi bi-arrow-left"></i> Back to applications</a><span class="eyebrow mt-3">{% if is_edit %}KEEP IT UP TO DATE{% else %}A NEW POSSIBILITY{% endif %}</span><h1>{% if is_edit %}Edit application{% else %}Add an application{% endif %}</h1><p>Keep the details close. Future you will be glad you did.</p></div>
+<form method="post" class="application-form" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <section class="panel form-panel"><div class="form-section-heading"><span class="form-section-icon"><i class="bi bi-building"></i></span><div><h2>Role details</h2><p>The essentials about this opportunity.</p></div></div><div class="form-grid">
+    {% for field in form %}{% if field.name == "company_name" or field.name == "job_title" or field.name == "location" or field.name == "job_type" or field.name == "work_mode" or field.name == "salary" or field.name == "applied_date" or field.name == "status" or field.name == "job_url" %}
+    <div class="form-field {% if field.name == 'job_url' %}form-field-full{% endif %}"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% endif %}</label>{{ field }}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>
+    {% endif %}{% endfor %}
+  </div></section>
+  <section class="panel form-panel"><div class="form-section-heading"><span class="form-section-icon"><i class="bi bi-person-lines-fill"></i></span><div><h2>People & context</h2><p>Remember who to reach and what matters.</p></div></div><div class="form-grid">
+    {% for field in form %}{% if field.name == "recruiter_name" or field.name == "recruiter_email" %}
+    <div class="form-field"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>
+    {% endif %}{% endfor %}
+    {% for field in form %}{% if field.name == "description" or field.name == "notes" %}
+    <div class="form-field form-field-full"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="invalid-feedback d-block">{{ error }}</div>{% endfor %}</div>
+    {% endif %}{% endfor %}
+  </div></section>
+  <div class="form-actions"><a href="{% if is_edit %}{{ application.get_absolute_url }}{% else %}{% url 'application_list' %}{% endif %}" class="btn btn-light">Cancel</a><button class="btn btn-outline-secondary" type="reset">Reset</button><button class="btn btn-primary" type="submit"><i class="bi bi-check2 me-1"></i>{% if is_edit %}Save changes{% else %}Save application{% endif %}</button></div>
+</form>
+{% endblock %}
