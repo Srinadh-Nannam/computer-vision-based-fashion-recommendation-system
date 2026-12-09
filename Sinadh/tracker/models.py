@@ -18,10 +18,17 @@ class Application(models.Model):
         INTERNSHIP = "internship", "Internship"
         FREELANCE = "freelance", "Freelance"
 
+
+
+
     class WorkMode(models.TextChoices):
         ONSITE = "onsite", "On-site"
         HYBRID = "hybrid", "Hybrid"
         REMOTE = "remote", "Remote"
+
+        HYBRID = "hybrid4", "Hybrid4"
+
+        REMOTE = "remote1", "Remote1"
 
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="applications")
     company_name = models.CharField(max_length=120)
