@@ -12,6 +12,13 @@ urlpatterns = [
     path("interviews/", include("interviews.urls")),
     path("notifications/", include("notifications.urls")),
     path('testing/', include("testing.urls"))
+
+
+
+
+
+    path("accounts4/", include("accounts4.urls")),
+
 ]
 
 if settings.DEBUG:
